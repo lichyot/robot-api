@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on darwin)" generated="2025-09-17T10:39:00.928448" rpa="false" schemaversion="5">
+<suite id="s1" name="Exemplo Inicial" source="/Users/douglas/Downloads/Pessoal/robot-api/exemplo_inicial.robot">
+<test id="s1-t1" name="Cenário: Cadastrar Usuário" line="7">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-17T10:39:01.008233" level="INFO">${body} = {'nome': 'Test User 4', 'email': 'test_user_4@robotcourses.com.br', 'password': 'test', 'administrador': 'false'}</msg>
+<var>${body}</var>
+<arg>nome=Test User 4</arg>
+<arg>email=test_user_4@robotcourses.com.br</arg>
+<arg>password=test</arg>
+<arg>administrador=false</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-17T10:39:01.008094" elapsed="0.000155"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-09-17T10:39:01.656453" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '113', 'Content-Type': 'application/json'} 
+ body=b'{"nome": "Test User 4", "email": "test_user_4@robotcourses.com.br", "password": "test", "administrador": "false"}' 
+ </msg>
+<msg time="2025-09-17T10:39:01.656773" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '9b781eaa6da4766e2cd925e9d40522d7;o=1', 'date': 'Wed, 17 Sep 2025 13:39:01 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "67bxbDofy9GLYoG9"
+} 
+ </msg>
+<msg time="2025-09-17T10:39:01.657093" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<var>${response}</var>
+<arg>url=https://serverest.dev/usuarios</arg>
+<arg>json=${body}</arg>
+<arg>expected_status=201</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-09-17T10:39:01.008323" elapsed="0.648830"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${response.json()['message']}</arg>
+<arg>Cadastro realizado com sucesso</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-09-17T10:39:01.657599" elapsed="0.001025"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>_id</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2025-09-17T10:39:01.658888" elapsed="0.000634"/>
+</kw>
+<status status="PASS" start="2025-09-17T10:39:01.007768" elapsed="0.652005"/>
+</test>
+<status status="PASS" start="2025-09-17T10:39:00.929219" elapsed="0.731139"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Exemplo Inicial" id="s1" pass="1" fail="0" skip="0">Exemplo Inicial</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
